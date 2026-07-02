@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #181818;
+  --color-ink-soft: #4a4a45;
+  --color-paper: #fcfcfa;
+  --color-paper-dim: #f3f3ee;
+  --color-accent: #f54e00; /* PostHog orange — the one loud voice on the page */
+  --color-interactive: #1d4aff; /* PostHog blue — links and controls only */
+  --color-highlight: #f9bd2b; /* PostHog yellow — rank-1 marker, sparingly */
+  --color-rule: #dbdbd3;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-panel: 6px; /* deliberately tight; pills reserved for real tags */
+
+  /* type scale, 1.25 steps */
+  --text-scale-0: 0.8rem;
+  --text-scale-1: 1rem;
+  --text-scale-2: 1.25rem;
+  --text-scale-3: 1.563rem;
+  --text-scale-4: 1.953rem;
+  --text-scale-5: 2.441rem;
+  --text-scale-6: 3.052rem;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
