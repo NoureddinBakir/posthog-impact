@@ -3,10 +3,10 @@
 Ranked. Top = must handle early. Non-blockers stay here until the end.
 
 ## Now (blocking the core deliverable)
-1. Data pipeline: fetch 90d PRs / issues / deployments (scripts/fetch.mjs) — running
-2. Research synthesis: consensus impact criteria from arXiv + Stripe/DoorDash/Ramp/DORA/SPACE — agent running
-3. Scoring model: turn research into weighted formula (scripts/score.mjs), bot filtering
-4. UI: design plan (tokens first, anti-slop constraints), then leaderboard app (Vite + React + Tailwind + shadcn)
+1. ~~Data pipeline~~ DONE (incl. refetch with reviewer bot-typing)
+2. ~~Research synthesis~~ DONE inline (RESEARCH.md; subagent kept 529ing, abandoned)
+3. ~~Scoring model~~ DONE: top5 = pauldambra, andrewm4894, Gilbert09, rnegron, skoob13
+4. UI: finish + verify against real data (components built, unverified in browser)
 5. Local verify (build + browser screenshot), then Cloudflare Pages deploy
 
 ## Next (should have before calling it done)
@@ -15,6 +15,10 @@ Ranked. Top = must handle early. Non-blockers stay here until the end.
 8. Score-breakdown visualization per engineer (signature element candidate)
 
 ## Deferred (non-blockers)
+- Repo priority signals: P0-P3 labels exist but unused in window; priority-review on 77 PRs;
+  team/* on 1.8% of PRs; feature/* on 43% of issues. Too sparse to score fairly — revisit as a
+  bonus multiplier if PostHog starts labeling consistently. Scope merge-volume = revealed priority.
+- Map conventional-commit scopes -> PostHog small teams (public handbook) for team-level views
 - Refresh pipeline (re-run fetch on a schedule / GitHub Action) — static snapshot is fine for v1
 - Deployment→PR SHA mapping for exact "who shipped which deploy" (v1 uses merged-to-master = shipped, verified continuous deploy)
 - Review-network graph visualization

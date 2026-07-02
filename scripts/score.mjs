@@ -11,7 +11,24 @@ const issues = JSON.parse(readFileSync(join(ROOT, 'data/issues.json')))
 const deployments = JSON.parse(readFileSync(join(ROOT, 'data/deployments.json')))
 
 const BOT_RE = /\[bot\]$|^dependabot|^renovate|^posthog-bot$|^github-actions/i
-const isBot = a => !a || a.__typename === 'Bot' || BOT_RE.test(a.login)
+// Machine accounts that review PRs but present as User/Organization rather than Bot
+// (verified against the live data: greptile-apps alone posted 5,623 reviews in the window).
+const MACHINE_ACCOUNTS = new Set([
+  'greptile-apps',
+  'stamphog',
+  'graphite-app',
+  'veria-ai',
+  'copilot-pull-request-reviewer',
+  'chatgpt-codex-connector',
+  'hex-security-app',
+  'mendral-app',
+  'inkeep',
+  'posthog',
+  'sentry-io',
+  'coderabbitai',
+  'cursor-com',
+])
+const isBot = a => !a || a.__typename === 'Bot' || BOT_RE.test(a.login) || MACHINE_ACCOUNTS.has(a.login)
 
 // ---------- per-engineer aggregation ----------
 const eng = new Map()
@@ -69,14 +86,17 @@ for (const pr of prs) {
     e.reviewsReceived += pr.reviews?.totalCount || 0
     e.discussionOnOwnPRs += pr.comments?.totalCount || 0
   }
+  // review influence counts only reviews on human-authored PRs, matching the
+  // criterion definition; rubber-stamping bot PRs is not force multiplication
+  if (isBot(pr.author)) continue
   for (const r of pr.reviews?.nodes || []) {
     if (!r.author || isBot(r.author)) continue
-    if (pr.author && r.author.login === pr.author.login) continue
+    if (r.author.login === pr.author.login) continue
     const e = get(r.author.login)
     e.reviewsGiven++
     if (r.state === 'APPROVED') e.approvalsGiven++
     if (r.state === 'CHANGES_REQUESTED') e.changesRequestedGiven++
-    if (pr.author && !isBot(pr.author)) e.reviewedAuthors.add(pr.author.login)
+    e.reviewedAuthors.add(pr.author.login)
     if (r.submittedAt && pr.createdAt) {
       const h = (new Date(r.submittedAt) - new Date(pr.createdAt)) / 36e5
       if (h >= 0 && h < 24 * 30) e.reviewLatencies.push(h)
@@ -154,7 +174,7 @@ function percentileMap(values) {
 
 for (const c of CRITERIA) {
   const pm = percentileMap(pool.map(c.raw))
-  for (const r of pool) (r.breakdown ??= {})[c.key] = Math.round(pm(c.raw(r)) * 10) / 10
+  for (const r of pool) (r.breakdown ??= {})[c.key] = Math.min(Math.round(pm(c.raw(r)) * 10) / 10, 99)
 }
 for (const r of pool) {
   r.score = Math.round(CRITERIA.reduce((acc, c) => acc + c.weight * r.breakdown[c.key], 0) * 10) / 10

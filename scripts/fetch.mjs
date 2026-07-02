@@ -53,7 +53,7 @@ query($q: String!, $cursor: String) {
         additions deletions changedFiles
         author { login __typename }
         labels(first: 10) { nodes { name } }
-        reviews(first: 30) { totalCount nodes { author { login } state submittedAt } }
+        reviews(first: 30) { totalCount nodes { author { login __typename } state submittedAt } }
         comments { totalCount }
         closingIssuesReferences(first: 5) { nodes { number } }
       }
