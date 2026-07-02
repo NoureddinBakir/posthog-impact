@@ -1,0 +1,1415 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.198
+           Fable 5 · Claude Max
+  ▘▘ ▝▝    ~/posthog-impact
+
+ ▎ Fable 5 is back.
+ ▎ Until July 7, you can use up to 50% of your plan's weekly usage limit on Fable 5. If you hit your limit, you can continue on Fable 5 with usage credits. Fable 5 draws down usage faster than Opus 4.8. Learn more (https://support.claude.com/en/articles/15424964-claude-fable-5-promotional-access)
+
+❯ /config 
+  ⎿  Config dialog dismissed
+
+❯ Hi, Starting this new project. What I need us to do right now is to follow    
+  the anti-slope pattern to determine how we can best create the interface      
+  without the system failing. We need to deploy on CloudFlare with the cheapest 
+  way of deploying ASAP or Vercel. We're pulling data from                      
+  https://github.com/PostHog/posthog to detemrine the top 5 most impactful      
+  engineers. This is the task at hand:                                          
+                                                                                
+  How we will tackle this:                                                      
+                                                                                
+  1.  go through arxiv.org, company engineering blogs from Doordash, Try Ramp,  
+  Stripe, etc. that talk about impact and how it's quantitively and qualitively 
+  (obv both and a mix of both) and compiling the consensus on what companys     
+  'actually' want!                                                              
+  2. We're going to categorize the pull requests, issues, branches, and people  
+  responsible for deployments. And gather essentially as much data as we can    
+  from the last 90 days.                                                        
+  3. Cross-analyze the empirical criteria for impactful engineers,  and create  
+  the interactive leaderboard showing who are the impactful engineers, and      
+  then, using the criteria we define, explain why we have chosen the top five   
+  impactful engineers, with each column clearly defining what and how they are  
+  impactful.                                                                    
+  4. Host this leaderboard on cloudflare                                        
+                                                                                
+  for the UI, follow this anti-slop UI, Also use ShadCN for the design.         
+                                                                                
+  # Anti-Slop Design Prompt                                                     
+                                                                                
+  A constraint set for UI work — drop this into a `CLAUDE.md`, a design brief,  
+  or paste it directly before any coding agent touches layout, color, or type.  
+  Every "never" below is a documented, named tell of AI-generated UI, not a     
+  matter of taste.                                                              
+                                                                                
+  ## Why this list exists, in one paragraph                                     
+                                                                                
+  LLMs converge on the same handful of visual patterns because they're trained  
+  on a web saturated with the same popular frameworks, and because an agent     
+  pattern-matches on whatever is *already most common* in a codebase or its     
+  training data — so defaults compound instead of correcting themselves. This   
+  isn't a hunch: a 2026 study scoring 1,590 Show HN launches against 16 known   
+  AI design patterns found more than half triggered at least two of them, and a 
+  UW/Microsoft Research paper frames this as a real homogenization risk, not    
+  an aesthetic quibble. The fix is the same in both: name the specific default  
+  you want to avoid, and replace it with a deliberate, subject-specific choice  
+  — vague instructions like "make it modern" just reproduce the statistical     
+  average.                                                                      
+                                                                                
+  ---                                                                           
+                                                                                
+  ## 1. Typography — the fastest tell                                           
+                                                                                
+  - **Never** default to Inter, Roboto, Arial, or system fonts without a        
+  deliberate reason. These are the mos                                          
+  ──── (138 lines hidden) ───────────────────────────────────────────────────── 
+  (https://arxiv.org/abs/2603.13036), arXiv:2603.13036 — academic risk analysis 
+  of design homogenization in AI-assisted web creation, with a "productive      
+  friction" mitigation framework.                                               
+  - ["why shadcn looks generic and how to fix                                   
+  it"](https://freedesignmd.com/blog/shadcn-looks-generic) — explains the       
+  mechanism: agents pattern-match on the majority style already present in a    
+  codebase, which is why overwriting design tokens works better than better     
+  prompting alone.                                                              
+  - Ramp's internal `ramp-ui-skills` constraint set (via                        
+  [LobeHub](https://lobehub.com/skills/ihlamury-design-skills-ramp)) — a real   
+  example of a company codifying machine-readable design tokens specifically so 
+  AI agents generate on-brand, not generic, output.                             
+  - Tridip Thrizu, ["AI design slop: the                                        
+  tells"](https://solodesign.cc/blog/ai-design-slop-the-tells/) — a 50-rule     
+  detector built by measuring which patterns recur across dozens of             
+  identical-brief builds. Source for "eyebrow chrome" (the decorative dot +     
+  uppercase label), the real-notification-dot exception, and the finding that   
+  vague written guidance ("be distinctive") scored *worse* than no guidance     
+  because the model reads it as "add more" — only a mechanical gate reversed    
+  it.                                                                           
+  - Alan West, ["How to fix the 'AI-generated' look in your frontend"](https:// 
+  dev.to/alanwest/how-to-fix-the-ai-generated-look-in-your-frontend-1ahh) —     
+  names the vertically-stacked/full-width/centered layout as the dominant AI    
+  structure ("the visual equivalent of beige carpet") and the fixed             
+  hero→features→pricing→FAQ grammar as template pattern-matching; includes      
+  concrete CSS-Grid asymmetric-layout and lint-rule fixes.                      
+  - ["high-end-visual-design" / Taste Skill](https://explainx.ai/skills/leonxln 
+  x/taste-skill/high-end-visual-design) and the [Anti-Slop Framework            
+  writeup](https://moelkholy1995.medium.com/beyond-make-it-beautiful-the-anti-s 
+  lop-framework-for-ai-frontend-craftsmanship-c99bbee6c994) — document the      
+  "generic 3-column card row" and symmetrical-grid defaults, and the caution    
+  that number of content items should match grid cells (no empty cells to       
+  stuff).                                                                       
+  - [Creative Boom, "10 trends creatives are so over in 2026"](https://www.crea 
+  tiveboom.com/insight/10-trends-creatives-are-so-over-in-2026/) and            
+  [Landdding's bento-by-category breakdown](https://landdding.com/blog/bento-gr 
+  id-design-by-website-category-where-the-pattern-wins) — on the bento grid     
+  becoming its own cliché: fine for parallel-choice content, actively harmful   
+  for reading flows, blogs, and e-commerce comparison.                          
+
+⏺ I'll follow the dev loop: kick off the research phase (impact-criteria
+  consensus from arXiv + engineering blogs) in a background agent while I spike
+  the real question locally — can we cheaply pull 90 days of PostHog
+  PR/issue/review/deploy data from the GitHub API without hitting rate-limit or
+  volume walls. Then we plan the build and stage it for Cloudflare Pages (free
+  tier = cheapest).
+
+⏺ Agent(Research engineer-impact criteria)
+
+⏺ Bash(gh auth status 2>&1; echo "---"; node --version 2>&1; echo "---"; python3
+      --version 2>&1; echo "---"; which wrangler 2>&1; npx --yes wrangler
+      --version 2>/dev/n…)
+  ⎿  github.com
+       ✓ Logged in to github.com account NoureddinBakir (keyring)
+       - Active account: true
+     … +10 lines (ctrl+o to expand)
+
+⏺ Bash(echo "== merged PRs since 2026-04-02 =="; gh api 'search/issues?q=repo:Po
+      stHog/posthog+is:pr+is:merged+merged:>=2026-04-02&per_page=1' --jq
+      '.total_count'
+      echo…)
+  ⎿  == merged PRs since 2026-04-02 ==
+     9922
+     == issues closed since 2026-04-02 ==
+     … +21 lines (ctrl+o to expand)
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-noureddinbakir/37475457-ca7e-45b6-9115-
+      a0787f188b87/scratchpad
+      cat > spike.graphql <<'EOF'…)
+  ⎿  window count: 456 | rateLimit cost: 1 remaining: 4989
+     67204 hpouillot (User) +13/-13 files:2 reviews:2 base:master | fix(err
+     or-tracking): run embedding activity synchr
+     … +33 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to /Users/noureddinbakir
+
+⏺ Bash(/bin/rm -f /private/tmp/claude-501/-Users-noureddinbakir/37475457-ca7e-45
+      b6-9115-a0787f188b87/scratchpad/spike.graphql
+      /private/tmp/claude-501/-Users-noureddinb…)
+  ⎿  /dev/disk3s3s1   228Gi    12Gi    56Gi    18%    459k  582M    0%   /
+     project dir free
+
+⏺ Write(scripts/fetch.mjs)
+  ⎿  Wrote 150 lines to scripts/fetch.mjs
+       2 // Usage: node scripts/fetch.mjs   (requires `gh` to be authenti
+         cated)
+       3 import { execSync } from 'node:child_process'
+       4 import { mkdirSync, writeFileSync } from 'node:fs'
+       5 import { dirname, join } from 'node:path'
+       6 import { fileURLToPath } from 'node:url'
+       7 
+       8 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+       9 const DATA = join(ROOT, 'data')
+      10 mkdirSync(DATA, { recursive: true })
+     … +160 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/noureddinbakir/posthog-impact && node scripts/fetch.mjs)
+  ⎿  Running in the background (↓ to manage)
+
+⏺ Write(BACKLOG.md)
+  ⎿  Wrote 28 lines to BACKLOG.md
+       2 # Backlog — PostHog Impact Leaderboard
+         e end.. Top = must handle early. Non-blockers stay here until th
+       4 
+       6 1. Data pipeline: fetch 90d PRs / issues / deployments (scripts/
+         fetch.mjs) — running
+         ripe/DoorDash/Ramp/DORA/SPACE — agent runningria from arXiv + St
+         core.mjs), bot filteringesearch into weighted formula (scripts/s
+       9 4. UI: design plan (tokens first, anti-slop constraints), then l
+      10 5. Local verify (build + browser screenshot), then Cloudflare Pa
+         ges deploy
+     … +34 lines (ctrl+o to expand)
+
+⏺ Write(package.json)
+  ⎿  Wrote 26 lines to package.json
+       1 {
+       2   "name": "posthog-impact",
+       3   "private": true,
+       4   "version": "0.1.0",
+       5   "type": "module",
+       6   "scripts": {
+       7     "dev": "vite",
+       8     "build": "tsc -b && vite build",
+       9     "preview": "vite preview",
+      10     "fetch-data": "node scripts/fetch.mjs",
+     … +16 lines (ctrl+o to expand)
+
+⏺ Write(vite.config.ts)
+  ⎿  Wrote 11 lines to vite.config.ts
+       1 import path from 'node:path'
+       2 import react from '@vitejs/plugin-react'
+       3 import tailwindcss from '@tailwindcss/vite'
+       4 import { defineConfig } from 'vite'
+       5 
+       6 export default defineConfig({
+       7   plugins: [react(), tailwindcss()],
+       8   resolve: {
+       9     alias: { '@': path.resolve(__dirname, './src') },
+      10   },
+     … +1 line (ctrl+o to expand)
+
+⏺ Write(tsconfig.json)
+  ⎿  Wrote 24 lines to tsconfig.json
+       1 {
+       2   "compilerOptions": {
+       3     "target": "ES2022",
+       4     "useDefineForClassFields": true,
+       5     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+       6     "module": "ESNext",
+       7     "types": ["node"],
+       8     "skipLibCheck": true,
+       9     "moduleResolution": "bundler",
+      10     "allowImportingTsExtensions": true,
+     … +14 lines (ctrl+o to expand)
+
+⏺ Write(index.html)  ⎿  Wrote 16 lines to index.html
+       2 <html lang="en">
+       4     <meta charset="UTF-8" />
+         cale=1.0" />me="viewport" content="width=device-width, initial-s
+         title>itle>PostHog Impact Ledger — top engineers, last 90 days</
+       7     <meta name="description" content="A data-backed ranking of t
+         days, scored against published industry criteria." />he last 90 
+         >   <link rel="preconnect" href="https://fonts.googleapis.com" /
+         sorigin />rel="preconnect" href="https://fonts.gstatic.com" cros
+         ge+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=I
+         BM+Plex+Mono:wght@40
+     … +14 lines (ctrl+o to expand)
+
+⏺ Write(src/index.css)
+  ⎿  Wrote 47 lines to src/index.css
+       2 @import 'tailwindcss';
+       3 @theme {
+       4   --color-ink: #181818;
+       6   --color-paper: #fcfcfa;45;
+       7   --color-paper-dim: #f3f3ee;
+       8   --color-accent: #f54e00; /* PostHog orange — the one loud voic
+       9   --color-interactive: #1d4aff; /* PostHog blue — links and cont
+         rols only */
+      10   --color-highlight: #f9bd2b; /* PostHog yellow — rank-1 marker,
+          sparingly */
+     … +41 lines (ctrl+o to expand)
+
+⏺ Write(src/main.tsx)
+  ⎿  Wrote 10 lines to src/main.tsx
+       1 import { StrictMode } from 'react'
+       2 import { createRoot } from 'react-dom/client'
+       3 import './index.css'
+       4 import App from './App'
+       5 
+       6 createRoot(document.getElementById('root')!).render(
+       7   <StrictMode>
+       8     <App />
+       9   </StrictMode>,
+      10 )
+
+⏺ Write(src/App.tsx)
+  ⎿  Wrote 3 lines to src/App.tsx
+      1 export default function App() {
+      2   return <main className="p-8 font-display text-scale-4">scaffold
+         ok</main>
+      3 }
+
+⏺ Write(DESIGN.md)
+  ⎿  Wrote 44 lines to DESIGN.md
+       2 # Design plan — PostHog Impact Ledger
+       3 Written before any UI code. Checked against the generic default:
+       4 centered hero + stat cards + purple/Inter/bento. Everything belo
+         w deviates on purpose.
+       5 
+       7 A newspaper sports-agate ledger: ranked full-width rows separate
+         d by hairline rules, an
+          dashboard.masthead, dense tabular data set in mono — not a SaaS
+       9 
+      10 ## Colors (subject-derived: PostHog's real brand)
+     … +52 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/noureddinbakir/posthog-impact && npm install 2>&1 | tail -3 &&
+      npx tsc -b 2>&1 | head -5 && npx vite build 2>&1 | tail -4)
+  ⎿    run `npm fund` for details
+
+     found 0 vulnerabilities
+     … +7 lines (ctrl+o to expand)
+  ⎿  (timeout 5m)
+
+⏺ Bash(npm i -D @types/node 2>&1 | tail -1 && npx tsc -b && echo TS_OK
+      npx shadcn@latest init --yes --base-color neutral 2>&1 | tail -5)
+  ⎿  found 0 vulnerabilities
+     TS_OK
+     npm warn exec The following package was not found and will be installe
+     … +2 lines (ctrl+o to expand)
+  ⎿  (timeout 3m)
+
+⏺ Bash(npx shadcn@latest init --yes -b neutral 2>&1 | tail -6 || npx
+      shadcn@latest init 2>&1 | tail -6)
+  ⎿  Validation failed:
+     - base: Invalid enum value. Expected 'radix' | 'base', received 'neutr
+     al'
+     … +3 lines (ctrl+o to expand)
+
+⏺ Bash(npx shadcn@latest init --yes -b base 2>&1 | tail -8 && npx shadcn@latest
+      add table tabs tooltip button 2>&1 | tail -6)
+  ⎿      Vega
+         Maia
+         Lyra
+     … +7 lines (ctrl+o to expand)
+
+⏺ Write(components.json)
+  ⎿  Wrote 21 lines to components.json
+       1 {
+       2   "$schema": "https://ui.shadcn.com/schema.json",
+       3   "style": "new-york",
+       4   "rsc": false,
+       5   "tsx": true,
+       6   "tailwind": {
+       7     "config": "",
+       8     "css": "src/index.css",
+       9     "baseColor": "neutral",
+      10     "cssVariables": true,
+     … +11 lines (ctrl+o to expand)
+
+⏺ Bash(npx shadcn@latest add table tabs tooltip button --yes --overwrite 2>&1 |
+      tail -6 && ls src/components/ui src/lib 2>&1)
+  ⎿  Error: Exit code 1
+         </html>
+       )
+     }
+     ```
+
+
+     ls: src/lib: No such file or directory
+     src/components/ui:
+     button.tsx
+     … +3 lines (ctrl+o to expand)
+
+⏺ Components landed but the CLI bailed before creating src/lib/utils and
+  installing deps. I'll check what the components import and fill the gaps
+  manually.
+
+⏺ Bash(grep -h "^import" src/components/ui/*.tsx | sort -u
+      node -e "const p=require('./package.json');
+      console.log(Object.keys(p.dependencies))")
+  ⎿  import { cn } from "@/lib/utils"
+     import { cva, type VariantProps } from "class-variance-authority"
+     import { Slot } from "radix-ui"
+     … +4 lines (ctrl+o to expand)
+
+⏺ Bash(npm i clsx tailwind-merge class-variance-authority 2>&1 | tail -1
+      mkdir -p src/lib && cat > src/lib/utils.ts <<'EOF'…)
+  ⎿  found 0 vulnerabilities
+     TS_OK
+
+⏺ Scaffold compiles. Checking on the background data fetch.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Write(scripts/score.mjs)
+  ⎿  Wrote 192 lines to scripts/score.mjs
+         score,regates data/*.json into per-engineer stats and an impact 
+       2 // writing src/data/leaderboard.json for the UI.
+          the UI cite the same names.ITERIA below; methodology sources in
+       4 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+       5 import { dirname, join } from 'node:path'
+       7 import { fileURLToPath } from 'node:url'
+       8 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+         )onst prs = JSON.parse(readFileSync(join(ROOT, 'data/prs.json'))
+      10 const issues = JSON.parse(readFileSync(join(ROOT, 'data/issues.j
+         son')))
+     … +217 lines (ctrl+o to expand)
+⏺ Bash(cd /Users/noureddinbakir/posthog-impact
+      cat > .gitignore <<'EOF'…)
+  ⎿  committed
+     PRs 2026-05-14..2026-05-16: total so far 3687
+     PRs 2026-05-17..2026-05-19: total so far 3953
+
+⏺ Write(src/types.ts)
+  ⎿  Wrote 55 lines to src/types.ts
+       1 export type CriterionKey =
+       2   | 'delivery'
+       3   | 'review'
+       4   | 'velocity'
+       5   | 'breadth'
+       6   | 'user_impact'
+       7   | 'collaboration'
+       8 
+       9 export interface Criterion {
+      10   key: CriterionKey
+     … +45 lines (ctrl+o to expand)
+
+⏺ Write(src/content.ts)
+  ⎿  Wrote 84 lines to src/content.ts
+       2 import type { CriterionKey, Engineer } from './types'
+       3 // One fill per criterion, all derived from PostHog's three bran
+         d hues + ink.
+       4 // Color never carries meaning alone; every segment is labeled o
+         n interaction.
+       6   delivery: '#f54e00',_COLOR: Record<CriterionKey, string> = {
+       7   user_impact: '#b23c00',
+       8   review: '#1d4aff',
+       9   velocity: '#8ea8ff',
+      10   breadth: '#f9bd2b',
+     … +99 lines (ctrl+o to expand)
+
+⏺ Write(src/components/Fingerprint.tsx)
+  ⎿  Wrote 66 lines to src/components/Fingerprint.tsx
+      1 import { Tooltip, TooltipContent, TooltipTrigger } from '@/compon
+        ents/ui/tooltip'
+      2 import { CRITERION_COLOR, CRITERION_CONTENT } from '@/content'
+      3 import type { Criterion, Engineer } from '@/types'
+      4 
+      5 interface Props {
+      6   engineer: Engineer
+      7   criteria: Criterion[]
+      8   height?: number
+      9 }
+     … +72 lines (ctrl+o to expand)
+
+⏺ Write(src/components/TopFive.tsx)
+  ⎿  Wrote 113 lines to src/components/TopFive.tsx
+      1 import { useState } from 'react'
+      2 import { Fingerprint } from '@/components/Fingerprint'
+      3 import { CRITERION_COLOR, CRITERION_CONTENT } from '@/content'
+      4 import type { Criterion, Engineer } from '@/types'
+      5 
+      6 interface Props {
+      7   engineers: Engineer[]
+      8   criteria: Criterion[]
+      9 }
+     … +131 lines (ctrl+o to expand)
+
+⏺ Write(src/components/FullTable.tsx)
+  ⎿  Wrote 93 lines to src/components/FullTable.tsx
+       1 import { useMemo, useState } from 'react'
+       2 import {
+       3   Table,
+       4   TableBody,
+       5   TableCell,
+       6   TableHead,
+       7   TableHeader,
+       8   TableRow,
+       9 } from '@/components/ui/table'
+      10 import { Fingerprint } from '@/components/Fingerprint'
+     … +106 lines (ctrl+o to expand)
+
+⏺ Write(src/components/Methodology.tsx)
+  ⎿  Wrote 88 lines to src/components/Methodology.tsx
+         /content'CITATIONS, CRITERION_COLOR, CRITERION_CONTENT } from '@
+       2 import type { Criterion, Leaderboard } from '@/types'
+       3 
+       5   return (ction Methodology({ data }: { data: Leaderboard }) {
+       6     <section aria-labelledby="methodology-title" className="bord
+         er-t-2 border-ink pt-8">
+       8         <div>assName="grid gap-10 lg:grid-cols-[1fr_20rem]">
+       9           <h2 id="methodology-title" className="font-display tex
+         t-scale-4 font-semibold">
+      10             How the score works
+     … +107 lines (ctrl+o to expand)
+
+⏺ Write(src/App.tsx)
+  ⎿  Added 77 lines, removed 1 line
+       1 +import { TooltipProvider } from '@/components/ui/tooltip'      
+       2 +import { FingerprintLegend } from '@/components/Fingerprint'   
+       3 +import { FullTable } from '@/components/FullTable'             
+       4 +import { Methodology } from '@/components/Methodology'         
+       5 +import { TopFive } from '@/components/TopFive'                 
+       6 +import raw from '@/data/leaderboard.json'                      
+       7 +import type { Leaderboard } from '@/types'                     
+       8 +                                                               
+       9 +const data = raw as unknown as Leaderboard                     
+      10 +                                                               
+      11  export default function App() {
+       2 -  return <main className="p-8 font-display text-scale-4">scaffo
+         -ld ok</main>                                                   
+      12 +  const top5 = data.engineers.slice(0, 5)                      
+      13 +                                                               
+      14 +  return (                                                     
+      15 +    <TooltipProvider delayDuration={100}>                      
+      16 +      <div className="mx-auto max-w-6xl px-5 pb-24 md:px-10">  
+      17 +        <header className="grid gap-6 border-b-4 border-ink pb-
+         +6 pt-10 md:grid-cols-[1fr_18rem] md:items-end md:pt-16">       
+      18 +          <div>                                                
+      19 +            <h1 className="font-display text-scale-5 font-extra
+         +bold leading-[1.05] md:text-[4.5rem]">                         
+      20 +              The Impact                                       
+      21 +              <br />                                           
+      22 +              Ledger<span className="text-accent">.</span>     
+      23 +            </h1>                                              
+      24 +            <p className="mt-4 max-w-xl text-scale-1 leading-re
+         +laxed text-ink-soft">                                          
+      25 +              Who actually moved{' '}                          
+      26 +              <a                                               
+      27 +                href="https://github.com/PostHog/posthog"      
+      28 +                target="_blank"                                
+      29 +                rel="noreferrer"                               
+      30 +                className="font-medium text-interactive underli
+         +ne-offset-4 hover:underline"                                   
+      31 +              >                                                
+      32 +                PostHog/posthog                                
+      33 +              </a>{' '}                                        
+      34 +              in the last 90 days, scored against the criteria 
+         +the industry itself publishes                                  
+      35 +              for engineering impact.                          
+      36 +            </p>                                               
+      37 +          </div>                                               
+      38 +          <div className="font-data text-scale-0 leading-loose 
+         +text-ink-soft md:text-right">                                  
+      39 +            <p>{data.window.since} → {data.window.until}</p>   
+      40 +            <p>{data.totals.humanMergedPRs.toLocaleString()} hu
+         +man PRs merged</p>                                             
+      41 +            <p>{data.totals.deployments.toLocaleString()} produ
+         +ction deploys</p>                                              
+      42 +            <p>{data.totals.engineers} engineers ranked</p>    
+      43 +          </div>                                               
+      44 +        </header>                                              
+      45 +                                                               
+      46 +        <div className="mt-8 flex flex-wrap items-center justif
+         +y-between gap-4">                                              
+      47 +          <h2 className="font-display text-scale-2 font-semibol
+         +d">The five</h2>                                               
+      48 +          <FingerprintLegend criteria={data.criteria} />       
+      49 +        </div>                                                 
+      50 +                                                               
+      51 +        <div className="mt-4">                                 
+      52 +          <TopFive engineers={top5} criteria={data.criteria} />
+      53 +        </div>                                                 
+      54 +                                                               
+      55 +        <section aria-labelledby="everyone-title" className="mt
+         +-20">                                                          
+      56 +          <h2 id="everyone-title" className="font-display text-
+         +scale-2 font-semibold">                                        
+      57 +            Everyone on the board                              
+      58 +          </h2>                                                
+      59 +          <p className="mb-5 mt-1 text-scale-0 text-ink-soft"> 
+      60 +            All {data.totals.engineers} ranked contributors. Cl
+         +ick a column to re-sort.                                       
+      61 +          </p>                                                 
+      62 +          <FullTable engineers={data.engineers} criteria={data.
+         +criteria} />                                                   
+      63 +        </section>                                             
+      64 +                                                               
+      65 +        <div className="mt-20">                                
+      66 +          <Methodology data={data} />                          
+      67 +        </div>                                                 
+      68 +                                                               
+      69 +        <footer className="mt-16 border-t border-rule pt-4 font
+         +-data text-scale-0 text-ink-soft">                             
+      70 +          <p>                                                  
+      71 +            Generated {data.generatedAt.slice(0, 10)} from publ
+         +ic GitHub data. Not affiliated                                 
+      72 +            with PostHog. Rankings measure repo activity, which
+         + is a proxy, not a verdict on                                  
+      73 +            anyone's worth.                                    
+      74 +          </p>                                                 
+      75 +        </footer>                                              
+      76 +      </div>                                                   
+      77 +    </TooltipProvider>                                         
+      78 +  )                                                            
+      79  }
+
+❯ We should be able to first understand our data, look at what kind of data we  
+  can pull, before we continue working on the UI.                               
+
+⏺ Good call — pausing UI work. Let me check where the fetch is and then do a
+  proper exploration of what we actually pulled before building anything else on
+  top of it.
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Write(scripts/explore.mjs)
+  ⎿  Wrote 98 lines to scripts/explore.mjs
+         distributions,ta/*.json: what we pulled, what's in each record, 
+       2 // and data-quality checks. Run after scripts/fetch.mjs complete
+       3 import { readFileSync } from 'node:fs'
+       4 import { dirname, join } from 'node:path'
+       6 import { fileURLToPath } from 'node:url'
+       7 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+         )onst prs = JSON.parse(readFileSync(join(ROOT, 'data/prs.json'))
+       9 const issues = JSON.parse(readFileSync(join(ROOT, 'data/issues.j
+      10 const deployments = JSON.parse(readFileSync(join(ROOT, 'data/dep
+         loyments.json')))
+     … +131 lines (ctrl+o to expand)
+
+⏺ Bash(sleep 150; tail -3 /private/tmp/claude-501/-Users-noureddinbakir/37475457
+      -ca7e-45b6-9115-a0787f188b87/tasks/byw66xnlk.output)
+  ⎿  Error: Blocked: sleep 150 followed by: tail -3 
+     /private/tmp/claude-501/-Users-noureddinbakir/37475457-ca7e-45b6-9115-a0787
+     f188b87/tasks/byw66xnlk.output. To wait for a condition, use Monitor with 
+     an until-loop (e.g. `until <check>; do sleep 2; done`). To wait for a 
+     command you started, use run_in_background: true. Do not chain shorter 
+     sleeps to work around this block.
+
+⏺ The 90-day fetch is still running in the background (~70% through the PRs; it
+  notifies me the moment it exits, and the exploration will run immediately
+  then). Here's where things stand and what "understanding the data" will look
+  like:
+
+  What we already know we can pull (confirmed by the spike, being pulled right 
+  now):
+
+  1. Merged PRs (~9,900) — per PR: author (with bot/human flag), lines
+  added/deleted, files changed, created/merged timestamps, base branch, labels,
+  up to 30 reviews (each with reviewer, state like APPROVED/CHANGES_REQUESTED,
+  and timestamp), comment count, and which issues the PR auto-closed.
+  2. Issues (~800 touched in the window) — author, state, created/closed
+  timestamps, assignees, labels, comment counts.
+  3. Deployments — every deploy to dev, prod-us, prod-eu with its SHA and
+  timestamp. PostHog continuously deploys master, so merged-to-master PRs are
+  shipped-to-prod changes.
+  4. Free bonus signal: PostHog uses conventional-commit titles (feat(flags):,
+  fix(error-tracking):), so the scope in parentheses gives us
+  breadth-of-codebase-touched without fetching file lists.
+
+  What the exploration script (scripts/explore.mjs, ready to run) will tell us 
+  as soon as data lands:
+  - Human vs. bot split and the actual contributor count
+  - Distributions: PR sizes, reviews per PR, files changed (so scoring
+  thresholds are grounded, not guessed)
+  - How much of the repo uses scoped titles (validates the breadth metric)
+  - What % of PRs auto-close issues (validates the user-impact metric)
+  - Review network: who reviews whom, distinct reviewer counts
+  - Deploy cadence per environment
+  - Data-quality gaps: PRs with zero reviews, missing authors, records hitting
+  the 30-review fetch cap
+
+  Meanwhile the research agent is still compiling the impact-criteria consensus
+  from arXiv/DORA/SPACE/Stripe/DoorDash/Ramp. UI work is paused until you've
+  seen the data profile. I'll post the full exploration report the moment the
+  fetch completes.
+
+
+⏺ Teammate @impact-research failed: API Error: 529 Overloaded. This is a 
+server-side issue, usually temporary — try again in a moment. If it persists, 
+check https://status.claude.com.
+
+⏺ The research agent hit a temporary server overload. Nudging it to resume where
+  it left off.
+⏺ Research agent nudged to resume. Meanwhile the data fetch is still running —
+  waiting on its completion notification to run the exploration and report the
+  data profile.
+
+⏺ Background command "Run 90-day PostHog data fetch in background" completed
+(exit code 0)
+
+⏺ Fetch complete — running the exploration now.
+
+⏺ Bash(tail -4 /private/tmp/claude-501/-Users-noureddinbakir/37475457-ca7e-45b6-
+      9115-a0787f188b87/tasks/byw66xnlk.output && du -sh data/* && node
+      scripts/explore.mjs)
+  ⎿  deployments: 10000 so far
+     deployments: 11000 so far
+     wrote data/deployments.json (11348 deployments)
+     … +57 lines (ctrl+o to expand)
+
+⏺ Bash(for u in greptile-apps stamphog graphite-app veria-ai
+      copilot-pull-request-reviewer chatgpt-codex-connector hex-security-app
+      mendral-app MarconLP gantoine; do…)
+  ⎿  greptile-apps -> User
+     stamphog -> {"message":"Not Found","documentation_url":"https://docs.g
+     ithub.com/rest","status":"404"}404
+     … +10 lines (ctrl+o to expand)
+
+⏺ Update(scripts/fetch.mjs)
+  ⎿  Added 1 line, removed 1 line
+      53          additions deletions changedFiles
+      54          author { login __typename }
+      55          labels(first: 10) { nodes { name } }
+      56 -        reviews(first: 30) { totalCount nodes { author { login 
+         -} state submittedAt } }                                        
+      56 +        reviews(first: 30) { totalCount nodes { author { login 
+         +__typename } state submittedAt } }                             
+      57          comments { totalCount }
+      58          closingIssuesReferences(first: 5) { nodes { number } }
+      59        }
+
+⏺ Bash(node scripts/fetch.mjs)
+  ⎿  Running in the background (↓ to manage)
+
+⏺ Here's the full data profile — the "understand our data" step, done. One big
+  trap found and being fixed.
+
+  What we pulled (90 days: Apr 2 → Jul 1, all on disk, ~9 MB)
+
+  ┌─────────────┬─────────────┬─────────────────────────────────────────────┐
+  │   Dataset   │   Volume    │          What each record carries           │
+  ├─────────────┼─────────────┼─────────────────────────────────────────────┤
+  │             │ 9,920       │ author, +/- lines, files changed,           │
+  │ Merged PRs  │ (9,200      │ timestamps, base branch, labels, up to 30   │
+  │             │ human, 720  │ reviews (reviewer/state/time), comments,    │
+  │             │ bot)        │ issues auto-closed                          │
+  ├─────────────┼─────────────┼─────────────────────────────────────────────┤
+  │ Issues      │ 833 touched │ author, state, created/closed, assignees,   │
+  │             │             │ labels, comments                            │
+  ├─────────────┼─────────────┼─────────────────────────────────────────────┤
+  │ Deployments │ 11,348      │ environment, SHA, timestamp                 │
+  └─────────────┴─────────────┴─────────────────────────────────────────────┘
+
+  The headline findings
+
+  The repo is extremely healthy for this analysis. 187 distinct human authors,
+  129 with 3+ merged PRs. 99.8% of PR titles are conventional commits and 91%
+  carry a scope (feat(flags): …) across 515 distinct scopes — so "breadth of
+  codebase touched" is fully measurable for free. 9,005 of 9,200 human PRs merge
+  to master, which continuously deploys (~38 prod deploys/day per region, 3,448
+  each to prod-us and prod-eu in the window) — so merged-to-master genuinely
+  means shipped-to-production.
+
+  The trap: PostHog's review data is dominated by AI review bots. The top 8
+  "reviewers" by volume — greptile-apps (5,623 reviews!), stamphog,
+  graphite-app, veria-ai, copilot-pull-request-reviewer,
+  chatgpt-codex-connector, hex-security-app, mendral-app — are all machine
+  accounts. My first-pass bot filter missed them because the fetch didn't
+  request account type for reviewers, and the REST fallback is unreliable
+  (Greptile registers as a plain "User"). If we hadn't caught this, the "review
+  influence" criterion would have crowned a fleet of bots. Fix in progress:
+  refetching all PRs with reviewer account type (running now, ~7 min), plus a
+  curated denylist for machine accounts typed as Users. The real human review
+  signal is intact underneath — e.g. MarconLP with 473 reviews and gantoine with
+  356.
+
+  One planned metric is weaker than hoped: only 1.7% of PRs auto-close issues
+  (PostHog just doesn't link them much), and only 26% of issues have assignees.
+  So "issues closed via PR" can't be a primary criterion — I'll demote it to a
+  bonus signal within user-facing impact and lean on shipped feat/fix/perf PRs
+  (3,642 feat / 3,402 fix / 130 perf) instead.
+
+  Other things the data supports well: review latency is computable (timestamps
+  present); PR-size distributions are sane for thresholds (median 133 lines
+  changed, p75 435) with one absurd outlier (a 1.5M-line PR) that percentile
+  scoring neutralizes; team labels (team/feature-flags …) exist on both PRs and
+  issues as a secondary area signal; only 42 PRs exceed the 30-review fetch cap
+  (negligible).
+
+  Volume king, for context: Gilbert09 with 852 merged PRs, then pauldambra
+  (558), sampennington (364), andrewm4894 (342), webjunkie (252) — but that's
+  raw throughput, not the ranking; the scoring blends six criteria precisely so
+  this list isn't just "who merges most."
+
+  Next: when the refetch lands I'll rerun the profile to confirm reviewer
+  classification is clean, the research agent (recovering from a server hiccup)
+  delivers the criteria weights, and then scoring + UI resume on solid ground.
+
+
+⏺ Teammate @impact-research failed: API Error: 529 Overloaded. This is a 
+server-side issue, usually temporary — try again in a moment. If it persists, 
+check https://status.claude.com.
+
+⏺ The research agent hit a second server overload. I'll nudge it once more; if
+  it fails a third time I'll pull the research inline myself with WebSearch
+  instead of relying on the agent.
+
+⏺ Nudged the research agent to resume and, if it has enough sources already, to
+  finish the synthesis from what it has rather than risk more failed searches.
+  Meanwhile the PR refetch (with reviewer bot-typing) is still running in the
+  background — I'll rerun the data profile when it lands.
+
+
+⏺ Teammate @impact-research failed: API Error: 529 Overloaded. This is a 
+server-side issue, usually temporary — try again in a moment. If it persists, 
+check https://status.claude.com.
+
+⏺ Third consecutive overload — switching to plan B: I'll do the research inline
+  myself. Loading web tools now.
+
+⏺ Web Search("SPACE framework developer productivity Forsgren arxiv five
+            dimensions")
+  ⎿  Did 1 search in 7s
+
+⏺ Web Search("measuring software engineer impact code review network research
+            pull request influence study")
+  ⎿  Did 1 search in 8s
+
+⏺ Web Search("Kent Beck Gergely Orosz rebuttal McKinsey measuring developer
+            productivity")  ⎿  Did 1 search in 8s
+
+⏺ Web Search("DX Core 4 framework Abi Noda developer productivity dimensions
+            speed effectiveness quality impact")
+  ⎿  Did 1 search in 9s
+
+⏺ Web Search("DoorDash OR Stripe OR Ramp engineering blog measuring engineering
+            impact velocity metrics")
+  ⎿  Did 1 search in 7s
+
+⏺ Web Search(""Modern Code Review" case study Google paper convergent practice
+            review turnaround speed")
+  ⎿  Did 1 search in 9s
+
+⏺ Web Search("engineering ladder senior staff engineer expectations breadth
+            mentorship "force multiplier" Dropbox career framework")
+  ⎿  Did 1 search in 8s
+
+⏺ Write(RESEARCH.md)
+  ⎿  Wrote 73 lines to RESEARCH.md
+         neering impactthesis — what the industry actually counts as engi
+       3 Compiled 2026-07-01 from framework papers, academic studies, and
+       4 documents. This grounds the scoring model in scripts/score.mjs; 
+         the UI cites the same sources.
+       6 ## A. Consensus criteria (and the GitHub-computable proxy we use
+       7 )
+       8 1. Shipped delivery (quant). Every framework leads with delivere
+       9    deployment frequency and lead time, DX Core 4's "speed" diff 
+      10    master continuously, so merges to master are production ships
+         .
+     … +105 lines (ctrl+o to expand)
+
+⏺ Update(src/content.ts)
+  ⎿  Added 38 lines, removed 2 lines
+       80    takeaway: string
+       81  }
+       82  
+       83 -// Filled from the research synthesis; rendered in Methodology
+          -.                                                             
+       84 -export const CITATIONS: Citation[] = []                       
+       83 +// From RESEARCH.md; rendered in Methodology.                 
+       84 +export const CITATIONS: Citation[] = [                        
+       85 +  {                                                           
+       86 +    title: 'The SPACE of Developer Productivity',             
+       87 +    url: 'https://queue.acm.org/detail.cfm?id=3454124',       
+       88 +    takeaway: 'Forsgren et al.: productivity is multidimension
+          +al, never one metric.',                                       
+       89 +  },                                                          
+       90 +  {                                                           
+       91 +    title: "DORA's Four Keys",                                
+       92 +    url: 'https://dora.dev/guides/dora-metrics-four-keys/',   
+       93 +    takeaway: 'Deployment frequency and lead time as the core 
+          +delivery outcomes.',                                          
+       94 +  },                                                          
+       95 +  {                                                           
+       96 +    title: 'The DX Core 4',                                   
+       97 +    url: 'https://getdx.com/research/measuring-developer-produ
+          +ctivity-with-the-dx-core-4/',                                 
+       98 +    takeaway: 'Speed, effectiveness, quality, impact; unifies 
+          +DORA, SPACE and DevEx.',                                      
+       99 +  },                                                          
+      100 +  {                                                           
+      101 +    title: 'A response to McKinsey',                          
+      102 +    url: 'https://newsletter.pragmaticengineer.com/p/measuring
+          +-developer-productivity',                                     
+      103 +    takeaway: 'Beck and Orosz on why individual output metrics
+          + are dangerous and gameable.',                                
+      104 +  },                                                          
+      105 +  {                                                           
+      106 +    title: 'Modern Code Review: A Case Study at Google',      
+      107 +    url: 'https://research.google/pubs/modern-code-review-a-ca
+          +se-study-at-google/',                                         
+      108 +    takeaway: 'Review is knowledge transfer; fast turnaround i
+          +s the norm that keeps teams moving.',                         
+      109 +  },                                                          
+      110 +  {                                                           
+      111 +    title: 'Pull Request Latency Explained',                  
+      112 +    url: 'https://arxiv.org/abs/2108.09946',                  
+      113 +    takeaway: 'Waiting on review is a primary flow bottleneck 
+          +in PR-based development.',                                    
+      114 +  },                                                          
+      115 +  {                                                           
+      116 +    title: 'Dropbox Engineering Career Framework',            
+      117 +    url: 'https://dropbox.github.io/dbx-career-framework/',   
+      118 +    takeaway: 'What ladders reward at staff level: force multi
+          +plication, breadth, mentorship.',                             
+      119 +  },                                                          
+      120 +]                                                             
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(scripts/score.mjs)
+  ⎿  Added 18 lines, removed 1 line
+      11  const deployments = JSON.parse(readFileSync(join(ROOT, 'data/de
+          ployments.json')))
+      12  
+      13  const BOT_RE = /\[bot\]$|^dependabot|^renovate|^posthog-bot$|^g
+          ithub-actions/i
+      14 -const isBot = a => !a || a.__typename === 'Bot' || BOT_RE.test(
+         -a.login)                                                       
+      14 +// Machine accounts that review PRs but present as User/Organiz
+         +ation rather than Bot                                          
+      15 +// (verified against the live data: greptile-apps alone posted 
+         +5,623 reviews in the window).                                  
+      16 +const MACHINE_ACCOUNTS = new Set([                             
+      17 +  'greptile-apps',                                             
+      18 +  'stamphog',                                                  
+      19 +  'graphite-app',                                              
+      20 +  'veria-ai',                                                  
+      21 +  'copilot-pull-request-reviewer',                             
+      22 +  'chatgpt-codex-connector',                                   
+      23 +  'hex-security-app',                                          
+      24 +  'mendral-app',                                               
+      25 +  'inkeep',                                                    
+      26 +  'posthog',                                                   
+      27 +  'sentry-io',                                                 
+      28 +  'coderabbitai',                                              
+      29 +  'cursor-com',                                                
+      30 +])                                                             
+      31 +const isBot = a => !a || a.__typename === 'Bot' || BOT_RE.test(
+         +a.login) || MACHINE_ACCOUNTS.has(a.login)                      
+      32  
+      33  // ---------- per-engineer aggregation ----------
+      34  const eng = new Map()
+
+⏺ Update(scripts/explore.mjs)
+  ⎿  Added 16 lines, removed 1 line
+      10  const deployments = JSON.parse(readFileSync(join(ROOT, 'data/de
+          ployments.json')))
+      11  
+      12  const BOT_RE = /\[bot\]$|^dependabot|^renovate|^posthog-bot$|^g
+          ithub-actions/i
+      13 -const isBot = a => !a || a.__typename === 'Bot' || BOT_RE.test(
+         -a.login)                                                       
+      13 +const MACHINE_ACCOUNTS = new Set([                             
+      14 +  'greptile-apps',                                             
+      15 +  'stamphog',                                                  
+      16 +  'graphite-app',                                              
+      17 +  'veria-ai',                                                  
+      18 +  'copilot-pull-request-reviewer',                             
+      19 +  'chatgpt-codex-connector',                                   
+      20 +  'hex-security-app',                                          
+      21 +  'mendral-app',                                               
+      22 +  'inkeep',                                                    
+      23 +  'posthog',                                                   
+      24 +  'sentry-io',                                                 
+      25 +  'coderabbitai',                                              
+      26 +  'cursor-com',                                                
+      27 +])                                                             
+      28 +const isBot = a => !a || a.__typename === 'Bot' || BOT_RE.test(
+         +a.login) || MACHINE_ACCOUNTS.has(a.login)                      
+      29  const pct = (n, d) => ((100 * n) / d).toFixed(1) + '%'
+      30  const quantiles = arr => {
+      31    const s = [...arr].sort((a, b) => a - b)
+
+⏺ The failing research agent is no longer needed — I completed the research
+  inline. Status:
+
+  Research synthesis is done (written to RESEARCH.md, citations wired into the
+  UI). The consensus across SPACE, DORA, DX Core 4, the Beck/Orosz response to
+  McKinsey, Google's code-review study, PR-latency research, and the Dropbox
+  engineering ladder maps cleanly onto six criteria, each with a
+  GitHub-computable proxy:
+
+  ┌─────────────────┬────────┬──────────────────────────────────────────────┐
+  │    Criterion    │ Weight │                  Grounding                   │
+  ├─────────────────┼────────┼──────────────────────────────────────────────┤
+  │ Shipped         │ .25    │ DORA deployment frequency/lead time, DX Core │
+  │ delivery        │        │  4 "speed"                                   │
+  ├─────────────────┼────────┼──────────────────────────────────────────────┤
+  │ Review          │ .20    │ Google ICSE study (review = knowledge        │
+  │ influence       │        │ transfer), staff ladders' "force multiplier" │
+  ├─────────────────┼────────┼──────────────────────────────────────────────┤
+  │ User-facing     │ .20    │ DX Core 4 "impact"; outcome-over-activity    │
+  │ impact          │        │ (anti-McKinsey)                              │
+  ├─────────────────┼────────┼──────────────────────────────────────────────┤
+  │ Codebase        │ .15    │ Staff-ladder cross-system scope expectations │
+  │ breadth         │        │                                              │
+  ├─────────────────┼────────┼──────────────────────────────────────────────┤
+  │ Unblocking      │ .10    │ Google review-turnaround norms, arXiv        │
+  │ speed           │        │ PR-latency research                          │
+  ├─────────────────┼────────┼──────────────────────────────────────────────┤
+  │ Collaboration   │ .10    │ SPACE communication/collaboration dimension  │
+  │ gravity         │        │                                              │
+  └─────────────────┴────────┴──────────────────────────────────────────────┘
+
+  Scored as weighted percentiles among active contributors (≥3 PRs or ≥10
+  reviews), which is exactly what the anti-criteria demand: no raw LOC (only a
+  50-line substance floor), no single metric, outliers neutralized (that
+  1.5M-line PR scores as 99th percentile, not 10,000×).
+
+  Bot filter hardened in both scripts: the 13 confirmed machine accounts
+  (greptile-apps and friends) are now denylisted on top of the GraphQL Bot-type
+  check the refetch adds.
+
+  The PR refetch is ~60% done. When it lands I'll rerun the profile to confirm
+  reviewer data is clean, run the scoring, and show you who the top 5 actually
+  are before resuming UI work.
+
+⏺ Background command "Refetch PR data with reviewer __typename in background"
+completed (exit code 0)
+
+⏺ Refetch complete — verifying the reviewer data is clean, then scoring.
+
+⏺ Bash(node scripts/explore.mjs 2>&1 | sed -n '/distinct human reviewers/,+2p'
+      && echo "=====" && node scripts/score.mjs)
+  ⎿  distinct human reviewers: 140
+     top 10 reviewers: MarconLP:473 gantoine:356 skoob13:250 rafaeelaudiber
+     t:249 rnegron:244 andrewm4894:242 Gilbert09:242 Radu-Raicea:237 joshsn
+     … +9 lines (ctrl+o to expand)
+
+⏺ Update(scripts/score.mjs)
+  ⎿  Added 5 lines, removed 2 lines
+       86      e.reviewsReceived += pr.reviews?.totalCount || 0
+       87      e.discussionOnOwnPRs += pr.comments?.totalCount || 0
+       88    }
+       89 +  // review influence counts only reviews on human-authored PR
+          +s, matching the                                               
+       90 +  // criterion definition; rubber-stamping bot PRs is not forc
+          +e multiplication                                              
+       91 +  if (isBot(pr.author)) continue                              
+       92    for (const r of pr.reviews?.nodes || []) {
+       93      if (!r.author || isBot(r.author)) continue
+       91 -    if (pr.author && r.author.login === pr.author.login) conti
+          -nue                                                           
+       94 +    if (r.author.login === pr.author.login) continue          
+       95      const e = get(r.author.login)
+       96      e.reviewsGiven++
+       97      if (r.state === 'APPROVED') e.approvalsGiven++
+       98      if (r.state === 'CHANGES_REQUESTED') e.changesRequestedGiv
+           en++
+       96 -    if (pr.author && !isBot(pr.author)) e.reviewedAuthors.add(
+          -pr.author.login)                                              
+       99 +    e.reviewedAuthors.add(pr.author.login)                    
+      100      if (r.submittedAt && pr.createdAt) {
+      101        const h = (new Date(r.submittedAt) - new Date(pr.created
+           At)) / 36e5
+      102        if (h >= 0 && h < 24 * 30) e.reviewLatencies.push(h)
+
+❯ Is there a priority list or some way of organization in terms of what is most 
+  important for post-hoc within this repo?                                      
+
+⏺ Bash(node scripts/score.mjs)
+  ⎿  scored 132 engineers; top 5:
+     #1 pauldambra score=97.8 prs=558 reviews=202 scopes=98 issuesClosed=2
+     #2 andrewm4894 score=96 prs=342 reviews=242 scopes=24 issuesClosed=7
+     … +3 lines (ctrl+o to expand)
+⏺ Bash(echo "== all labels containing priority/P0/P1/critical/severity =="
+      gh api --paginate 'repos/PostHog/posthog/labels?per_page=100' --jq
+      '.[].name' > /private/tmp…)
+  ⎿  == all labels containing priority/P0/P1/critical/severity ==
+     P0
+     P1
+     … +26 lines (ctrl+o to expand)
+
+⏺ The repo does have an explicit priority scheme. Checking how much of our
+  90-day window actually carries these markers, so we know whether it's usable
+  as a scoring signal.
+
+⏺ Bash(node -e "
+      const prs = require('./data/prs.json'), issues =
+      require('./data/issues.json')…)
+  ⎿  PR priority labels: {"priority-review":77}
+     issue priority labels: {}
+     PRs with team/* label: 168 across 15 teams
+     issues with feature/* label: 356 across 61 areas
+
+⏺ Update(BACKLOG.md)
+  ⎿  Added 4 lines, removed 4 lines
+       3  Ranked. Top = must handle early. Non-blockers stay here until t
+          he end.
+       4  
+       5  ## Now (blocking the core deliverable)
+       6 -1. Data pipeline: fetch 90d PRs / issues / deployments (scripts
+         -/fetch.mjs) — running                                          
+       7 -2. Research synthesis: consensus impact criteria from arXiv + S
+         -tripe/DoorDash/Ramp/DORA/SPACE — agent running                 
+       8 -3. Scoring model: turn research into weighted formula (scripts/
+         -score.mjs), bot filtering                                      
+       9 -4. UI: design plan (tokens first, anti-slop constraints), then 
+         -leaderboard app (Vite + React + Tailwind + shadcn)             
+       6 +1. ~~Data pipeline~~ DONE (incl. refetch with reviewer bot-typi
+         +ng)                                                            
+       7 +2. ~~Research synthesis~~ DONE inline (RESEARCH.md; subagent ke
+         +pt 529ing, abandoned)                                          
+       8 +3. ~~Scoring model~~ DONE: top5 = pauldambra, andrewm4894, Gilb
+         +ert09, rnegron, skoob13                                        
+       9 +4. UI: finish + verify against real data (components built, unv
+         +erified in browser)                                            
+      10  5. Local verify (build + browser screenshot), then Cloudflare P
+          ages deploy
+      11  
+      12  ## Next (should have before calling it done)
+
+⏺ Update(BACKLOG.md)
+  ⎿  Added 4 lines
+      15  8. Score-breakdown visualization per engineer (signature elemen
+          t candidate)
+      16  
+      17  ## Deferred (non-blockers)
+      18 +- Repo priority signals: P0-P3 labels exist but unused in windo
+         +w; priority-review on 77 PRs;                                  
+      19 +  team/* on 1.8% of PRs; feature/* on 43% of issues. Too sparse
+         + to score fairly — revisit as a                                
+      20 +  bonus multiplier if PostHog starts labeling consistently. Sco
+         +pe merge-volume = revealed priority.                           
+      21 +- Map conventional-commit scopes -> PostHog small teams (public
+         + handbook) for team-level views                                
+      22  - Refresh pipeline (re-run fetch on a schedule / GitHub Action)
+           — static snapshot is fine for v1
+      23  - Deployment→PR SHA mapping for exact "who shipped which deploy
+          " (v1 uses merged-to-master = shipped, verified continuous depl
+          oy)
+      24  - Review-network graph visualization
+
+⏺ Yes — the repo has explicit priority machinery, but most of it is dormant, and
+  the real organization signal lives somewhere else. Here's what I found:
+
+  Explicit priority schemes (defined but sparsely used in our 90 days):
+  - P0 / P1 / P2 / P3++ labels exist in the repo's label registry, but zero
+  issues or PRs in our window carry them. It's a defined scheme PostHog isn't
+  actively using right now.
+  - priority-review — 77 PRs (0.8%) were flagged for expedited review. Real
+  signal, but far too sparse to score people on fairly.
+  - Milestones are project-based ("CRM Beta", "Revenue Analytics Open Beta",
+  "modeling q2") — mostly closed, a handful of issues each.
+
+  Organizational taxonomy (this is how they actually organize):
+  - team/* labels — 30 owning teams (feature-flags, llm-analytics,
+  product-analytics…), but only 1.8% of PRs carry one.
+  - feature/* labels — 98 product areas; coverage is decent on issues (43%,
+  across 61 areas) but not on PRs.
+
+  The strongest "what matters most" signal is revealed priority — where merge 
+  volume goes. With 91% of PRs carrying a conventional-commit scope, the scope
+  frequency table is effectively PostHog's live investment map: data-warehouse
+  (704 PRs), experiments (338), llma (322), insights (285), mcp (284), signals
+  (280), replay (213), flags (205). That's a much more honest priority list than
+  the unused P-labels — it shows AI/LLM analytics, data warehouse, and MCP are
+  where the company is pouring engineering right now.
+
+  Implication for the leaderboard: I'm not weighting scores by priority labels —
+  0.8–1.8% coverage would arbitrarily reward whoever happened to touch a
+  labeled PR. Instead the scope data serves as evidence (each engineer's top
+  areas are shown in their row), and I've logged a backlog item to revisit
+  priority-weighting if PostHog starts labeling consistently. This is also
+  consistent with the scoring fix I just made: the top 5 after cleaning bot
+  rubber-stamps is now pauldambra (97.8), andrewm4894 (96.0), Gilbert09 (94.4), 
+  rnegron (93.7), skoob13 (93.1).
+
+  Next: verifying the UI renders correctly against this real data, then a
+  browser screenshot for you before we talk deploy.
+
+❯ continue the UI and the deploy                                                
+  ⎿  You've hit your monthly spend limit · raise it at claude.ai/settings/usage
+     /usage-credits to adjust your monthly spend limit.
+
+❯ resume                                                                        
+
+⏺ Resuming: build against real data, verify in a browser, then deploy to
+  Cloudflare Pages.
+
+⏺ Bash(npm run build 2>&1 | tail -6)
+  ⎿  rendering chunks...
+     computing gzip size...
+     dist/index.html                   0.99 kB │ gzip:   0.54 kB
+     … +3 lines (ctrl+o to expand)
+
+⏺ Build passes. Serving locally and taking a screenshot to verify the design
+  before deploying.
+
+⏺ Bash(npx vite preview --port 4318 2>&1)
+  ⎿  Running in the background (↓ to manage)
+
+  Called chrome-devtools (ctrl+o to expand)
+
+⏺ Chrome isn't running with a DevTools port. Launching Chrome Beta with remote
+  debugging enabled.
+
+⏺ Bash(pgrep -fl "Chrome Beta" | head -3 || echo "not running")
+  ⎿  (No output)
+
+⏺ Bash(open -a "Google Chrome Beta" --args --remote-debugging-port=9222 && sleep
+      4 && ls "/Users/noureddinbakir/Library/Application Support/Google/Chrome
+      Beta/DevTools…)
+  ⎿  Error: Exit code 1
+     Unable to find application named 'Google Chrome Beta'
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Only regular Chrome is installed but the MCP expects Chrome Beta's profile
+  path. Workaround: launch regular Chrome with its debug profile written to that
+  path.
+
+⏺ Bash("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      --remote-debugging-port=9222
+      --user-data-dir="/Users/noureddinbakir/Library/Application Support/G…)
+  ⎿  [bat error]: '/Users/noureddinbakir/Library/Application Support/Google
+     /Chrome Beta/DevToolsActivePort': No such file or directory (os error
+     2)
+
+⏺ Bash(sleep 2; pgrep -fl "remote-debugging-port" | head -2; /bin/ls
+      "/Users/noureddinbakir/Library/Application Support/Google/Chrome Beta/"
+      2>&1 | head -5)  ⎿  64306 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --r
+     emote-debugging-port=9222 --user-data-dir=/Users/noureddinbakir/Librar
+     y/Application Support/Google/Chrome Beta --no-first-run --no-default-b
+     … +15 lines (ctrl+o to expand)
+
+⏺ Chrome is up. Retrying the MCP connection.
+
+  Called chrome-devtools (ctrl+o to expand)
+
+⏺ Bash(/bin/ls -la "/Users/noureddinbakir/Library/Application
+      Support/Google/Chrome Beta/DevToolsActivePort" 2>&1; /bin/cat
+      "/Users/noureddinbakir/Library/Application…)
+  ⎿  Error: Exit code 1
+     lrwxr-xr-x@ 1 noureddinbakir  staff  37 May  8 02:40 
+     /Users/noureddinbakir/Library/Application Support/Google/Chrome 
+     Beta/DevToolsActivePort -> /tmp/chrome-v2-mcp/DevToolsActivePort
+     cat: /Users/noureddinbakir/Library/Application Support/Google/Chrome 
+     Beta/DevToolsActivePort: No such file or directory
+
+⏺ Someone previously symlinked that file to /tmp/chrome-v2-mcp/ which doesn't
+  exist. I'll create the target and populate it from the live debug endpoint.
+
+⏺ Bash(mkdir -p /tmp/chrome-v2-mcp
+      ws=$(curl -s http://localhost:9222/json/version | node -e "let
+      d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.p…)
+  ⎿  ws: ws://localhost:9222/devtools/browser/2b42ba9b-e830-458f-9efb-dcb65
+     609d4cf
+     9222
+     /devtools/browser/2b42ba9b-e830-458f-9efb-dcb65609d4cf
+
+  Called chrome-devtools 4 times (ctrl+o to expand)
+
+⏺ Update(scripts/score.mjs)
+  ⎿  Added 1 line, removed 1 line
+      174  
+      175  for (const c of CRITERIA) {
+      176    const pm = percentileMap(pool.map(c.raw))
+      177 -  for (const r of pool) (r.breakdown ??= {})[c.key] = Math.rou
+          -nd(pm(c.raw(r)) * 10) / 10                                    
+      177 +  for (const r of pool) (r.breakdown ??= {})[c.key] = Math.min
+          +(Math.round(pm(c.raw(r)) * 10) / 10, 99)                      
+      178  }
+      179  for (const r of pool) {
+      180    r.score = Math.round(CRITERIA.reduce((acc, c) => acc + c.wei
+           ght * r.breakdown[c.key], 0) * 10) / 10
+
+⏺ Update(src/content.ts)
+  ⎿  Added 7 lines
+       1  import type { CriterionKey, Engineer } from './types'
+       2  
+       3 +export function ord(n: number): string {                       
+       4 +  const r = Math.round(n)                                      
+       5 +  const suffix =                                               
+       6 +    r % 100 >= 11 && r % 100 <= 13 ? 'th' : { 1: 'st', 2: 'nd',
+         + 3: 'rd' }[r % 10] ?? 'th'                                     
+       7 +  return `${r}${suffix}`                                       
+       8 +}                                                              
+       9 +                                                               
+      10  // One fill per criterion, all derived from PostHog's three bra
+          nd hues + ink.
+      11  // Color never carries meaning alone; every segment is labeled 
+          on interaction.
+      12  export const CRITERION_COLOR: Record<CriterionKey, string> = {
+
+⏺ Update(src/components/Fingerprint.tsx)
+  ⎿  Added 1 line, removed 1 line
+      1  import { Tooltip, TooltipContent, TooltipTrigger } from '@/compo
+         nents/ui/tooltip'
+      2 -import { CRITERION_COLOR, CRITERION_CONTENT } from '@/content'  
+      2 +import { CRITERION_COLOR, CRITERION_CONTENT, ord } from '@/conte
+        +nt'                                                             
+      3  import type { Criterion, Engineer } from '@/types'
+      4  
+      5  interface Props {
+
+⏺ Update(src/components/Fingerprint.tsx)
+  ⎿  Added 1 line, removed 1 line
+      41            </TooltipTrigger>
+      42            <TooltipContent className="max-w-72 border border-rul
+          e bg-ink font-body text-paper">
+      43              <p className="font-data text-scale-0">
+      44 -              {criterion.name} · {(engineer.breakdown[criterion
+         -.key] ?? 0).toFixed(0)}th pct ·{' '}                           
+      44 +              {criterion.name} · {ord(engineer.breakdown[criter
+         +ion.key] ?? 0)} pct ·{' '}                                     
+      45                {Math.round((value / total) * 100)}% of score
+      46              </p>
+      47              <p className="mt-1">{CRITERION_CONTENT[criterion.ke
+          y].evidence(engineer)}</p>
+
+⏺ Update(src/components/TopFive.tsx)
+  ⎿  Added 1 line, removed 1 line
+      1  import { useState } from 'react'
+      2  import { Fingerprint } from '@/components/Fingerprint'
+      3 -import { CRITERION_COLOR, CRITERION_CONTENT } from '@/content'  
+      3 +import { CRITERION_COLOR, CRITERION_CONTENT, ord } from '@/conte
+        +nt'                                                             
+      4  import type { Criterion, Engineer } from '@/types'
+      5  
+      6  interface Props {
+
+⏺ Update(src/components/TopFive.tsx)
+  ⎿  Added 1 line, removed 1 line
+      81                    <dt className="font-body font-semibold">
+      82                      {c.name}
+      83                      <span className="ml-2 font-data text-scale-
+          0 font-normal text-ink-soft">
+      84 -                      {(e.breakdown[c.key] ?? 0).toFixed(0)}th 
+         -percentile, weight ×{c.weight}                                 
+      84 +                      {ord(e.breakdown[c.key] ?? 0)} percentile
+         +, weight ×{c.weight}                                           
+      85                      </span>
+      86                    </dt>
+      87                    <dd className="mt-0.5 text-scale-0 leading-re
+          laxed text-ink-soft">
+
+⏺ Bash(node scripts/score.mjs >/dev/null && npm run build 2>&1 | tail -2)
+  ⎿  dist/assets/index-CXYXJRYP.js   370.11 kB │ gzip: 107.97 kB
+     ✓ built in 709ms
+
+  Called chrome-devtools (ctrl+o to expand)
+
+  Called chrome-devtools 2 times (ctrl+o to expand)
+
+⏺ Mobile stacks cleanly. Committing, then deploying to Cloudflare Pages.
+
+⏺ Bash(git add -A && git commit -qm "leaderboard UI, scoring vs research
+      criteria, real 90d data…)
+  ⎿  committed
+
+       Run `wrangler whoami` to check your current authentication status.
+     … +4 lines (ctrl+o to expand)
+
+⏺ Bash(npx wrangler whoami 2>&1 | grep -E "logged in|not
+      authenticated|email|Account" | head -5)
+  ⎿  ✘ [ERROR] Not logged in. Your auth token has expired and could not be 
+     refreshed, and the environment is non-interactive. Run `wrangler login
+     ` in an interactive terminal or set a CLOUDFLARE_API_TOKEN.
+
+⏺ Everything is built, verified, and committed — but the deploy is blocked on
+  one thing only I can't do for you: your Cloudflare auth token has expired, and
+  re-login needs an interactive browser OAuth.
+
+  To unblock, type this in the prompt (the ! runs it in this session so I can
+  pick up right after):
+
+  ! npx wrangler login
+
+  It'll open your browser to authorize, then I'll create the Pages project and
+  push dist/ live (free tier, no build minutes since we deploy the prebuilt
+  static bundle).
+
+  What's ready and waiting:
+  - Final scored board (percentiles now capped at 99th, ordinals fixed):
+  pauldambra 97.4, andrewm4894, Gilbert09, rnegron, skoob13
+  - Desktop and mobile verified in a real browser — the ledger layout,
+  fingerprint bars, expandable evidence, sortable table, and methodology with
+  all seven citations all render correctly against the live data
+  - Work committed locally (no remote push, per your standing rule)
+❯ i did login                                                                   
+  ⎿  11 skills available
+
+⏺ Skill(wrangler)
+  ⎿  Successfully loaded skill
+
+⏺ Bash(npx wrangler whoami 2>&1 | grep -E "associated with|Account Name|@" |
+      head -3)
+  ⎿  👋 You are logged in with an OAuth Token, associated with the email no
+     ureddin.bakir@gmail.com.
+     │ Account Name                        │ Account ID
+     … +3 lines (ctrl+o to expand)
+
+⏺ Bash(npx wrangler pages project create posthog-impact --production-branch
+      master 2>&1 | tail -3 && npx wrangler pages deploy dist --project-name
+      posthog-impact --bra…)
+  ⎿  ────────────────────
+     ✨ Successfully created the 'posthog-impact' project. It will be avail
+     able at https://posthog-impact.pages.dev/ once you create your first d
+     … +8 lines (ctrl+o to expand)
+  ⎿  (timeout 5m)
+
+⏺ Deployed. Verifying the live site.
+
+⏺ Bash(curl -s -o /dev/null -w "%{http_code} %{time_total}s\n"
+      https://posthog-impact.pages.dev/ && curl -s
+      https://posthog-impact.pages.dev/ | grep -o "<title>[^<]*"…)
+  ⎿  200 0.138250s
+     <title>PostHog Impact Ledger — top engineers, last 90 days
+
+  Called chrome-devtools 4 times (ctrl+o to expand)
+
+⏺ Live and verified — zero console errors, ordinals fixed. Cleaning up local
+  processes and committing final state.
+
+⏺ Bash(pkill -f "vite preview" 2>/dev/null; pkill -f
+      "remote-debugging-port=9222" 2>/dev/null
+      /bin/rm -f
+      /private/tmp/claude-501/-Users-noureddinbakir/37475457-ca7e-45…)
+  ⎿  Error: Exit code 1
+     On branch main
+     nothing to commit, working tree clean
+
+⏺ Background command "Serve production build on port 4318" failed with exit code
+144
+
+⏺ Done — the leaderboard is live: https://posthog-impact.pages.dev
+
+  Verified end-to-end just now: loads in ~140ms, renders correctly, zero console
+  errors, and everything is committed locally (the preview-server "failure"
+  notification was just me shutting it down during cleanup).
+
+  The top 5, per the research-backed score
+
+  1. pauldambra — 97.4 · 549 PRs shipped to production (387 substantial), active
+  across an extraordinary 98 distinct areas, 202 reviews given, median 1.3h
+  review turnaround
+  2. andrewm4894 — 96.0 · 342 shipped, 242 reviews, closed 7 tracked issues, 279
+  feat/fix PRs
+  3. Gilbert09 — 94.4 · 851 shipped (the volume leader), 242 reviews, 75 areas
+  centered on data-warehouse
+  4. rnegron — 93.7 · 225 shipped but 244 reviews across 41 engineers — the
+  reviewer-multiplier profile
+  5. skoob13 — 93.1 · 250 reviews across 36 engineers plus 148 shipped
+
+  Each row on the site has the impact fingerprint (the segmented bar showing
+  exactly which criteria drive their score), an expandable "Why this ranking"
+  evidence panel per criterion, a sortable table of all 132 ranked engineers,
+  and the full methodology with the seven citations (SPACE, DORA, DX Core 4, the
+  Beck/Orosz McKinsey rebuttal, Google's code-review study, PR-latency
+  research, Dropbox's ladder).
+
+  Cost: $0 — static build on Cloudflare Pages free tier, no backend, no build
+  minutes (we deploy the prebuilt dist/).
+
+  Remaining backlog (non-blockers, in BACKLOG.md): a re-run pipeline for fresh
+  data (currently a snapshot of Apr 2–Jul 1), README, and the deferred
+  deployment-SHA→PR mapping. To refresh data later: npm run fetch-data && npm 
+  run score && npm run build && npx wrangler pages deploy dist --project-name 
+  posthog-impact.
